@@ -34,9 +34,15 @@ Nhận xét: The corpus presents several challenges for chunk-level retrieval. T
 
 | Câu hỏi | Gold page | `fixed` top-6 có gold? | `heading` top-6 có gold? |
 |---|---|---|---|
-| … | … | … | … |
+| `q01` | `graph-nexus-integrations-webgl` | Có (1/1) | Có (1/1) |
+| `q04` | `graph-nexus-basics-combos`, `graph-nexus-basics-layout-basics` | Có (2/2) | Có (2/2) |
+| `q06` | `graph-nexus-features-self-links`, `graph-nexus-features-graph-centrality` | Có (2/2) | Có (2/2) |
+| `q08` | `graph-nexus-basics-map-mode` | Có (1/1) | Có (1/1) |
+| `q11` | `graph-nexus-features-pdf-export`, `graph-nexus-about-security`, `graph-nexus-integrations-third-party-libraries` | Thiếu (2/3, recall 0.67) | Có đủ (3/3, recall 1.00) |
 
 Vì sao breadcrumb và tokenizer tách `camelCase` giúp BM25?
+- **Breadcrumb (`Title > H2 > H3`)**: Gắn ngữ cảnh trang và mục cha vào đầu mỗi chunk giúp các đoạn ngắn hoặc chỉ chứa code/bảng (như `## Dependencies` trong `pdf-export`) vẫn mang đủ từ khóa chủ đề để BM25 khớp đúng với câu hỏi, đồng thời tránh cắt ngang giữa một section hay code block như `fixed_chunks`.
+- **Tokenizer tách `camelCase` và `dotted.names`**: Các câu hỏi thường dùng ngôn ngữ tự nhiên (ví dụ `"webGL support"` hay `"map mode"`) trong khi tài liệu dùng định danh API (`GraphNexus.webGLSupport()`, `setMapMode`). Việc tách `GraphNexus.webGLSupport()` thành cả token gốc lẫn các thành phần (`graphnexus`, `webglsupport`, `web`, `gl`, `support`) giúp BM25 khớp được cả truy vấn tự nhiên lẫn tên hàm chính xác.
 
 ## 3. Agentic loop
 
